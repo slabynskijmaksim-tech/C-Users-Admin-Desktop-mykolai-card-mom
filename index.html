@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>З Днем Святого Миколая, матусю! — 6 грудня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-bar">
+    <div class="control-group">
+      <button id="snow-mode-btn" class="pill-btn" type="button" title="Змінити інтенсивність снігопаду">
+        <span>❄️</span>
+        <span id="snow-mode-label">Сніг: Середній</span>
+      </button>
+    </div>
+    <div class="control-group">
+      <button id="sound-btn" class="pill-btn" type="button" title="Увімкнути або вимкнути святкову мелодію">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label">Музика: Вимк</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Closed Cover -->
+    <section id="cover-card" class="cover-card" aria-label="Обкладинка листівки">
+      <div class="snowflake-emblem" aria-hidden="true">❄️</div>
+      <div class="date-badge">6 грудня • День Святого Миколая</div>
+      <h1 class="cover-title">Особлива листівка<br />для найкращої мами</h1>
+      <p class="cover-subtitle">
+        Натисни на кнопку нижче, щоб відкрити святкове привітання, переглянути наші теплі фото та зловити зимові побажання.
+      </p>
+      <button id="open-card-btn" class="open-btn" type="button">
+        <span>✨ Відкрити листівку</span>
+      </button>
+    </section>
+
+    <!-- Opened Card -->
+    <article id="greeting-card" class="greeting-card hidden" aria-label="Святкова листівка для мами">
+      <div class="hero-wrap">
+        <img src="assets/hero.jpg" alt="Зимова святкова ілюстрація з ліхтариком, подарунком і сніжинками" />
+        <div class="hero-overlay">
+          <div class="date-badge" style="width: fit-content; margin-bottom: 8px;">6 грудня • Зі святом!</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h2 id="card-heading" class="card-heading">Люба матусю, з Днем Святого Миколая!</h2>
+
+        <p class="letter-text">
+          Нехай ця чарівна зимова ніч принесе у твій дім тихий спокій, світлу радість і відчуття справжнього дива. Нехай Святий Миколай оберігає тебе від усіх турбот, зігріває серце добром і дарує міцне здоров'я на кожен день.
+        </p>
+        <p class="letter-text muted">
+          Дякую тобі за безмежну любов, турботу, підтримку та затишок, який ти створюєш поруч із собою. Ти — наше найбільше тепло навіть у найхолоднішу зиму.
+        </p>
+
+        <div class="signature-row">
+          <span id="card-signature" class="signature-text">З любов'ю, твоя дитина ❤️</span>
+          <button id="edit-sign-btn" class="pill-btn" type="button">✏️ Підписати від себе</button>
+        </div>
+
+        <!-- Photo Gallery -->
+        <section class="gallery-section" aria-label="Теплі спогади з мамою">
+          <div class="gallery-title">Наші теплі спогади 📸</div>
+          <div class="gallery-grid" id="gallery-grid">
+            <button class="photo-card" type="button" data-index="0" data-caption="Наша найкрасивіша та найрідніша ✨">
+              <img src="assets/photos/photo-1.jpg" alt="Мама на вечірній прогулянці біля вогників" />
+              <span class="photo-caption">Наша найкрасивіша та найрідніша ✨</span>
+            </button>
+            <button class="photo-card" type="button" data-index="1" data-caption="Разом найтепліше 💛">
+              <img src="assets/photos/photo-2.jpg" alt="Спільне сімейне селфі з мамою" />
+              <span class="photo-caption">Разом найтепліше 💛</span>
+            </button>
+            <button class="photo-card" type="button" data-index="2" data-caption="Наші веселі поїздки 🚗">
+              <img src="assets/photos/photo-3.jpg" alt="Сімейна поїздка з усмішками" />
+              <span class="photo-caption">Наші веселі поїздки 🚗</span>
+            </button>
+            <button class="photo-card" type="button" data-index="3" data-caption="З тобою завжди з усмішкою 😄">
+              <img src="assets/photos/photo-4.jpg" alt="Веселий момент з мамою" />
+              <span class="photo-caption">З тобою завжди з усмішкою 😄</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Interactive Wish Snowflakes -->
+        <section class="wishes-section" aria-label="Сніжинки побажань">
+          <div class="wishes-title">Натисни на кожну сніжинку, щоб відкрити побажання</div>
+          <div class="wishes-grid" id="wishes-grid">
+            <button class="wish-tile" type="button" data-wish="0">
+              <div class="wish-header"><span>❄️ Здоров'я та сили</span><span>✨</span></div>
+              <div class="wish-hint">Торкнись, щоб відкрити...</div>
+              <div class="wish-msg">Нехай кожен ранок починається з бадьорості, легкості та гарного самопочуття, а сили ніколи не вичерпуються.</div>
+            </button>
+            <button class="wish-tile" type="button" data-wish="1">
+              <div class="wish-header"><span>🕯️ Затишок і тепло</span><span>✨</span></div>
+              <div class="wish-hint">Торкнись, щоб відкрити...</div>
+              <div class="wish-msg">Хай у домі завжди пахне смачним чаєм, панує гармонія, мир та теплі обійми близьких людей.</div>
+            </button>
+            <button class="wish-tile" type="button" data-wish="2">
+              <div class="wish-header"><span>🌟 Маленькі дива</span><span>✨</span></div>
+              <div class="wish-hint">Торкнись, щоб відкрити...</div>
+              <div class="wish-msg">Нехай Святий Миколай підкладе під подушку приємні несподіванки, світлі новини й приводи для усмішки.</div>
+            </button>
+            <button class="wish-tile" type="button" data-wish="3">
+              <div class="wish-header"><span>💛 Здійснення мрій</span><span>✨</span></div>
+              <div class="wish-hint">Торкнись, щоб відкрити...</div>
+              <div class="wish-msg">Усе, про що ти тихенько мрієш для себе та нашої родини, нехай обов'язково здійсниться у найкращий час.</div>
+            </button>
+          </div>
+        </section>
+
+        <div class="card-actions">
+          <button id="confetti-btn" class="action-btn primary" type="button">🎆 Запустити салют зі сніжинок</button>
+          <button id="close-card-btn" class="action-btn" type="button">✉️ Згорнути листівку</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Перегляд фотографії">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити фото">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє фото">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Збільшене фото" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Наступне фото">›</button>
+  </div>
+
+  <!-- Signature Customization Modal -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">Персоналізувати листівку</h3>
+      <label class="field-label" for="mom-name-input">Звернення до мами:</label>
+      <input id="mom-name-input" class="text-input" type="text" value="Люба матусю, з Днем Святого Миколая!" maxlength="80" />
+      <label class="field-label" for="signature-input">Твій підпис:</label>
+      <input id="signature-input" class="text-input" type="text" value="З любов'ю, твоя дитина ❤️" maxlength="60" />
+      <div class="modal-actions">
+        <button id="cancel-modal-btn" class="action-btn" type="button">Скасувати</button>
+        <button id="save-modal-btn" class="action-btn primary" type="button">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
